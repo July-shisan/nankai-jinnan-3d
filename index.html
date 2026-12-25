@@ -4,11 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>南开大学 · 津南校区 3D 浮空沙盘</title>
-    <script type="module" crossorigin src="./assets/index-BZpU1Ul4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BxUV1DKF.css">
+    <script type="module" crossorigin src="./assets/index-BGFqXneT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpIKm9-B.css">
   </head>
   <body>
     <canvas id="campus-canvas"></canvas>
+    <audio id="campus-music" loop preload="none"></audio>
 
     <div id="hud">
       <header class="topbar">
@@ -18,6 +19,13 @@
             <h1>南开大学 · 津南校区</h1>
             <p>允公允能 · 日新月异 · 3D 程序化校园沙盘</p>
           </div>
+          <button id="music-toggle" type="button" aria-label="播放背景音乐《津南湖畔》" title="播放背景音乐《津南湖畔》">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path class="music-note" d="M9 17.5a3.5 3 0 1 1-2-2.71V5l14-3v13.5a3.5 3 0 1 1-2-2.71V7L9 9.15Z"/>
+              <path class="music-pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+            </svg>
+          </button>
+          <span id="music-error" role="status" hidden>音乐加载失败，点按音符重试</span>
         </div>
         <div class="top-right">
           <div class="immersive-switcher" role="group" aria-label="沉浸漫游模式">
