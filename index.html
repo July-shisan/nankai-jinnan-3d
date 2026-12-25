@@ -4,14 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>南开大学 · 津南校区 3D 浮空沙盘</title>
-    <script type="module" crossorigin src="./assets/index-o_GlD11z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpIKm9-B.css">
+    <script type="module" crossorigin src="./assets/index-COBKQ29W.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Be8y7Es8.css">
   </head>
   <body>
     <canvas id="campus-canvas"></canvas>
-    <audio id="campus-music" src="./jinnan-lakeside.mp3" loop preload="none"></audio>
+    <audio id="campus-music" src="./jinnan-lakeside.mp3" loop preload="auto"></audio>
 
-    <div id="hud">
+    <section id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-brand">
+        <svg viewBox="0 0 74 46" width="74" height="46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M11 14V4h52v10M8 4h58M15 8h44M4 35V14h66v21M1 14h72M1 35h72M10 39h54M17 43h40"/>
+          <path d="M10 14v21m6-21v21m6-21v21m6-21v21m18-21v21m6-21v21m6-21v21m6-21v21"/>
+          <circle cx="37" cy="24" r="4"/>
+        </svg>
+        <div>南开大学<small lang="en">NANKAI UNIVERSITY</small></div>
+      </div>
+      <div class="welcome-copy">
+        <h1 id="welcome-title">津南校区</h1>
+        <p>允公允能<span aria-hidden="true"></span>日新月异</p>
+        <button id="enter-campus" type="button" disabled>
+          <span>正在加载校园…</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M2 12h19m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+        <label class="welcome-music">
+          <input id="enter-music" type="checkbox" checked />
+          播放背景音乐《津南湖畔》
+        </label>
+      </div>
+    </section>
+
+    <div id="hud" hidden>
       <header class="topbar">
         <div class="brand">
           <div class="brand-badge">NK</div>
@@ -115,11 +140,11 @@
       </div>
 
       <div class="hint-bar" id="hint-bar">左键旋转 · 右键平移 · 滚轮缩放 · 点击任意建筑聚焦查看</div>
-      <footer class="map-credit">
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
-        · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>
-      </footer>
     </div>
+    <footer class="map-credit">
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+      · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>
+    </footer>
 
   </body>
 </html>
