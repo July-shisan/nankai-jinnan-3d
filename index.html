@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>南开大学 · 津南校区 3D 浮空沙盘</title>
+    <script type="module" crossorigin src="./assets/index-C9vwz7xW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWjEfZWF.css">
+  </head>
+  <body>
+    <canvas id="campus-canvas"></canvas>
+
+    <div id="hud">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">NK</div>
+          <div class="brand-text">
+            <h1>南开大学 · 津南校区</h1>
+            <p>允公允能 · 日新月异 · 3D 程序化校园沙盘</p>
+          </div>
+        </div>
+        <div class="top-right">
+          <div class="immersive-switcher" role="group" aria-label="沉浸漫游模式">
+            <button class="imm-btn" id="btn-routes-toggle" title="查看并规划校园重要路线">🗺 校园路线</button>
+            <button class="imm-btn" id="btn-road-tour" title="沿校园真实道路自动巡游">🚶 沿路漫游</button>
+            <button class="imm-btn" id="btn-free-walk" title="第一人称 WASD 自由漫步">🧭 自由漫步</button>
+          </div>
+          <div class="top-stats" id="campus-stats">77 栋建筑 · 南开湖 · 2205m × 1570m</div>
+        </div>
+      </header>
+
+      <aside id="route-panel" class="route-panel" hidden aria-label="校园重要路线规划">
+        <div class="route-panel-head">
+          <div>
+            <h3>🗺 校园重要路线规划</h3>
+            <p>真实户外路网 Dijkstra 避让建筑 · 支持整体俯视与地面漫游</p>
+          </div>
+          <button id="route-panel-close" class="info-close route-close" aria-label="关闭路线面板">×</button>
+        </div>
+        <div class="route-panel-toolbar">
+          <button id="btn-all-routes-topdown" class="route-tool-btn primary">🛰 整体俯视全部路线</button>
+          <button id="btn-clear-routes" class="route-tool-btn">✕ 隐藏路线</button>
+        </div>
+        <div id="route-list" class="route-list"></div>
+      </aside>
+
+      <div id="walk-ticker" class="walk-ticker" hidden>
+        <span class="walk-dot"></span>
+        <span class="walk-mode-badge" id="walk-mode-badge">沿路巡游</span>
+        <span class="walk-nearby" id="walk-nearby">南门礼仪主入口 · 泰山石</span>
+        <span class="walk-dist" id="walk-dist">56m / 3,734m</span>
+      </div>
+
+      <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+
+      <aside id="info-card" class="info-card" hidden>
+        <button id="info-close" class="info-close" aria-label="关闭">×</button>
+        <div class="info-tag" id="info-tag">校园建筑</div>
+        <h2 id="info-title">南开大学津南校区中心图书馆</h2>
+        <div class="info-meta" id="info-meta"></div>
+        <p class="info-desc" id="info-desc"></p>
+        <div class="info-actions">
+          <button id="btn-back-overview" class="pill-btn">返回全校俯瞰</button>
+        </div>
+      </aside>
+
+      <nav class="landmark-bar" id="landmark-bar" aria-label="快捷地标导航"></nav>
+
+      <section id="walk-hud" class="walk-hud" hidden aria-label="道路漫游控制栏">
+        <div class="walk-route-strip" id="walk-route-strip" aria-label="快速切换路线"></div>
+        <div class="walk-hud-row" id="walk-tour-controls">
+          <button class="walk-btn primary" id="walk-pause">⏸ 暂停</button>
+          <div class="walk-speed-group" role="group" aria-label="巡游速度">
+            <button class="walk-speed-btn" data-speed="0">步行</button>
+            <button class="walk-speed-btn active" data-speed="1">骑行</button>
+            <button class="walk-speed-btn" data-speed="2">校巴</button>
+          </div>
+          <input
+            type="range"
+            id="walk-progress"
+            class="walk-progress"
+            min="0"
+            max="1000"
+            value="15"
+            aria-label="环校路线进度"
+          />
+          <button class="walk-btn" id="walk-recenter" title="视角回正到道路前方">⌖ 回正</button>
+          <button class="walk-btn" id="walk-topdown" title="切到高空整体俯视查看当前路线与位置">🛰 俯视路线</button>
+          <button class="walk-btn danger" id="walk-exit" title="返回 3D 俯瞰沙盘 (Esc)">✕ 退出</button>
+        </div>
+        <div class="walk-hud-row walk-free-row" id="walk-free-controls" hidden>
+          <span class="walk-free-hint">WASD / 方向键移动 · 鼠标拖拽 360° 环顾 · Shift 加速 · 滚轮 / Q·E 调高度</span>
+          <button class="walk-btn primary" id="walk-to-tour">🚶 切回沿路巡游</button>
+          <button class="walk-btn danger" id="walk-exit-free" title="返回 3D 俯瞰沙盘 (Esc)">✕ 退出</button>
+        </div>
+      </section>
+
+      <div class="controls-dock" role="group" aria-label="场景控制">
+        <button class="ctrl-btn active" data-weather="day" title="晴天">☀ 晴天</button>
+        <button class="ctrl-btn" data-weather="dusk" title="黄昏">🌇 黄昏</button>
+        <button class="ctrl-btn" data-weather="night" title="雨夜">🌧 雨夜</button>
+        <span class="dock-sep"></span>
+        <button class="ctrl-btn" id="btn-auto-rotate" title="自动环绕">↻ 环绕</button>
+        <button class="ctrl-btn" id="btn-reset" title="重置视角">⌖ 重置</button>
+        <button class="ctrl-btn" id="btn-fullscreen" title="全屏">⛶ 全屏</button>
+      </div>
+
+      <div class="hint-bar" id="hint-bar">左键旋转 · 右键平移 · 滚轮缩放 · 点击任意建筑聚焦查看</div>
+      <footer class="map-credit">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>
+      </footer>
+    </div>
+
+  </body>
+</html>
