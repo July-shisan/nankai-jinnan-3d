@@ -2,10 +2,10 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>南开大学 · 津南校区 3D 浮空沙盘</title>
-    <script type="module" crossorigin src="./assets/index-C9vwz7xW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWjEfZWF.css">
+    <script type="module" crossorigin src="./assets/index-BZpU1Ul4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BxUV1DKF.css">
   </head>
   <body>
     <canvas id="campus-canvas"></canvas>
@@ -23,7 +23,7 @@
           <div class="immersive-switcher" role="group" aria-label="沉浸漫游模式">
             <button class="imm-btn" id="btn-routes-toggle" title="查看并规划校园重要路线">🗺 校园路线</button>
             <button class="imm-btn" id="btn-road-tour" title="沿校园真实道路自动巡游">🚶 沿路漫游</button>
-            <button class="imm-btn" id="btn-free-walk" title="第一人称 WASD 自由漫步">🧭 自由漫步</button>
+            <button class="imm-btn" id="btn-free-walk" title="第一人称自由漫步">🧭 自由漫步</button>
           </div>
           <div class="top-stats" id="campus-stats">77 栋建筑 · 南开湖 · 2205m × 1570m</div>
         </div>
@@ -33,12 +33,12 @@
         <div class="route-panel-head">
           <div>
             <h3>🗺 校园重要路线规划</h3>
-            <p>真实户外路网 Dijkstra 避让建筑 · 支持整体俯视与地面漫游</p>
+            <p>选择路线，俯瞰全程或沿路漫游</p>
           </div>
           <button id="route-panel-close" class="info-close route-close" aria-label="关闭路线面板">×</button>
         </div>
         <div class="route-panel-toolbar">
-          <button id="btn-all-routes-topdown" class="route-tool-btn primary">🛰 整体俯视全部路线</button>
+          <button id="btn-all-routes-topdown" class="route-tool-btn primary">🛰 俯视全部路线</button>
           <button id="btn-clear-routes" class="route-tool-btn">✕ 隐藏路线</button>
         </div>
         <div id="route-list" class="route-list"></div>
@@ -89,6 +89,7 @@
           <button class="walk-btn danger" id="walk-exit" title="返回 3D 俯瞰沙盘 (Esc)">✕ 退出</button>
         </div>
         <div class="walk-hud-row walk-free-row" id="walk-free-controls" hidden>
+          <div class="joystick" id="joystick" aria-label="拖动摇杆移动"><span></span></div>
           <span class="walk-free-hint">WASD / 方向键移动 · 鼠标拖拽 360° 环顾 · Shift 加速 · 滚轮 / Q·E 调高度</span>
           <button class="walk-btn primary" id="walk-to-tour">🚶 切回沿路巡游</button>
           <button class="walk-btn danger" id="walk-exit-free" title="返回 3D 俯瞰沙盘 (Esc)">✕ 退出</button>
@@ -96,13 +97,13 @@
       </section>
 
       <div class="controls-dock" role="group" aria-label="场景控制">
-        <button class="ctrl-btn active" data-weather="day" title="晴天">☀ 晴天</button>
-        <button class="ctrl-btn" data-weather="dusk" title="黄昏">🌇 黄昏</button>
-        <button class="ctrl-btn" data-weather="night" title="雨夜">🌧 雨夜</button>
+        <button class="ctrl-btn active" data-weather="day" title="晴天"><span>☀</span> 晴天</button>
+        <button class="ctrl-btn" data-weather="dusk" title="黄昏"><span>🌇</span> 黄昏</button>
+        <button class="ctrl-btn" data-weather="night" title="雨夜"><span>🌧</span> 雨夜</button>
         <span class="dock-sep"></span>
-        <button class="ctrl-btn" id="btn-auto-rotate" title="自动环绕">↻ 环绕</button>
-        <button class="ctrl-btn" id="btn-reset" title="重置视角">⌖ 重置</button>
-        <button class="ctrl-btn" id="btn-fullscreen" title="全屏">⛶ 全屏</button>
+        <button class="ctrl-btn" id="btn-auto-rotate" title="自动环绕"><span>↻</span> 环绕</button>
+        <button class="ctrl-btn" id="btn-reset" title="重置视角"><span>⌖</span> 重置</button>
+        <button class="ctrl-btn" id="btn-fullscreen" title="全屏"><span>⛶</span> 全屏</button>
       </div>
 
       <div class="hint-bar" id="hint-bar">左键旋转 · 右键平移 · 滚轮缩放 · 点击任意建筑聚焦查看</div>
